@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --bg: #0c1517;
   --panel: #132123;
@@ -157,7 +157,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 18px 0
 #mosfet-state { color: var(--mint); }
 #mosfet-drain-bar { background: var(--mint); }
 .mosfet-pinout { width: min(100%, 430px); margin: 12px auto; border-radius: 8px; background: #fff; }
-.mosfet-pinout svg { display: block; width: 100%; }
+.mosfet-pinout > svg { display: block; width: 100%; }
 .mosfet-pinout svg svg { overflow: hidden; }
 .mosfet-pinout path { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .mosfet-pinout circle, .mosfet-pinout text { fill: currentColor; }
@@ -166,3 +166,4 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 18px 0
 .t2-gate { color: #144f9c; }
 .t2-drain { color: #006755; }
 .t2-source { color: #9c5400; }
+
