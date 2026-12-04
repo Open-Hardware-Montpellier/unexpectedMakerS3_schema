@@ -129,3 +129,18 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 18px 0
 .ohm-brand img { display: block; width: auto; height: 40px; padding: 3px 6px; border-radius: 6px; background: #f5faf8; }
 .ohm-brand:hover span { text-decoration: underline; }
 .intro .maker a { text-transform: uppercase; }
+.page-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem 1rem; }
+.power-section { margin: 46px 0 32px; }
+.power-section > p, .battery-model > p { margin: 10px 0; color: var(--muted); }
+.power-modes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: 1rem; }
+.power-modes dt { padding-top: 12px; font-size: 1rem; }
+.battery-model { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 20px 0; }
+.battery-model h3 { font-size: 1.4rem; }
+.battery-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px),1fr)); gap: 12px; margin: 14px 0; }
+.battery-fields label { display: grid; gap: 4px; }
+.battery-fields input { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+#battery-result { display: block; color: var(--mint); font-weight: 650; }
+#battery-breakdown { margin: 12px 0; }
+#charge-label, .battery-note { color: var(--muted); font-size: .9rem; }
+.charge-bar { height: 8px; border-radius: 5px; background: var(--signal); overflow: hidden; margin-bottom: 6px; }
+#active-share { height: 100%; background: var(--gold); }

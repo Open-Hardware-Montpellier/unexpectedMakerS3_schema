@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -6,10 +6,10 @@
 <meta name="description" content="Explorez le schéma de la FeatherS3[D] et suivez les signaux avec des animations interactives.">
 <title>Dans la FeatherS3[D] · Atelier électronique</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="schema-anime.js"></script><script defer src="atelier.js"></script>
+<script defer src="schema-anime.js"></script><script defer src="atelier.js"></script><script defer src="autonomie.js"></script>
 </head>
 <body>
-<header class="mast"><div class="wrap bar"><a class="ohm-brand" href="https://ohm.libre.ovh/" aria-label="Accueil Open Hardware Montpellier"><img src="ohm-logo.png" alt="OHM"><span>Atelier électronique</span></a><a href="#sources">Schéma et sources</a></div></header>
+<header class="mast"><div class="wrap bar"><a class="ohm-brand" href="https://ohm.libre.ovh/" aria-label="Accueil Open Hardware Montpellier"><img src="ohm-logo.png" alt="OHM"><span>Atelier électronique</span></a><nav class="page-links" aria-label="Dans cette page"><a href="#consommation">Consommation</a><a href="#sources">Schéma et sources</a></nav></div></header>
 <main class="wrap">
 <section class="intro">
 <p class="maker"><a href="https://unexpectedmaker.com/">Unexpected Maker</a> / ESP32-S3</p>
@@ -34,6 +34,34 @@
 </article>
 </div>
 <noscript>Activez JavaScript pour sélectionner les blocs et lancer les animations.</noscript>
+</section>
+
+<section class="power-section" id="consommation" aria-labelledby="titre-consommation">
+  <h2 id="titre-consommation">Consommation sur batterie LiPo</h2>
+  <p>Avec l’USB débranché, le courant tiré de la LiPo 1S dépend du programme, des radios et des périphériques qui restent alimentés.</p>
+  <dl class="power-modes">
+    <div><dt>Carte active</dt><dd>L’ESP32-S3 exécute le programme. Le Wi-Fi peut provoquer des pointes de courant. Si GPIO39 active LDO2, ce rail alimente aussi la LED RGB et le module sur STEMMA2. Couper LDO2 laisse le programme tourner.</dd></div>
+    <div><dt>Veille profonde</dt><dd>Les cœurs principaux s’arrêtent et LDO2 se coupe automatiquement. LDO1 reste sous tension, notamment pour STEMMA1. La jauge de batterie reste reliée à la LiPo. Un module branché sur STEMMA1 peut donc peser lourd dans le bilan.</dd></div>
+  </dl>
+  <form class="battery-model" id="battery-model">
+    <h3>Estimer l’autonomie</h3>
+    <p>Les valeurs proposées illustrent le calcul. Remplace-les par le courant moyen mesuré sur ta carte pendant chaque phase, réveil et connexion Wi-Fi compris. 1 mA = 1 000 µA.</p>
+    <div class="battery-fields">
+      <label>Capacité utile (mAh)<input name="capacity" type="number" min="1" step="any" value="1000" required></label>
+      <label>Courant actif (mA)<input name="active" type="number" min="0" step="any" value="50" required></label>
+      <label>Courant en veille (µA)<input name="sleep" type="number" min="0" step="any" value="50" required></label>
+      <label>Temps actif (s)<input name="awakeTime" type="number" min="0" step="any" value="2" required></label>
+      <label>Durée du cycle (s)<input name="cycle" type="number" min="0.001" step="any" value="60" required></label>
+    </div>
+    <output id="battery-result" aria-live="polite"></output>
+    <div id="battery-breakdown" hidden>
+      <div class="charge-bar" aria-hidden="true"><div id="active-share"></div></div>
+      <p id="charge-label"></p>
+    </div>
+    <p class="battery-note">Le calcul divise la capacité utile par le courant moyen pondéré par le temps. Pour simuler un fonctionnement continu, donne la même valeur au temps actif et à la durée du cycle. L’estimation suppose un cycle régulier et ne tient pas compte de l’autodécharge.</p>
+  </form>
+  <p><strong>Mesurer sur ta carte.</strong> Débranche l’USB et insère un ampèremètre ou un analyseur de courant en série avec la LiPo. Relève le plateau de veille et le courant moyen pendant un réveil complet. Un analyseur capable de suivre à la fois les µA et les pointes radio facilite la mesure.</p>
+  <p class="battery-note">Sources constructeur <a href="https://esp32s3.com/feathers3d.html">FeatherS3[D] et ses rails</a> · <a href="https://help.unexpectedmaker.com/docs/power/2nd-ldo-deep-sleep/">Arrêt automatique de LDO2</a>. Les chiffres du calculateur sont des hypothèses pour la carte complète.</p>
 </section>
 <section class="reference" id="sources">
 <div class="reference-head"><div><p class="maker">DOCUMENT DE RÉFÉRENCE</p><h2>Le schéma de la carte</h2></div><a href="schema.png" target="_blank" rel="noopener">Ouvrir en pleine résolution</a></div>
