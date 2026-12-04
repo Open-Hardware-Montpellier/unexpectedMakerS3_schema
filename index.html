@@ -28,28 +28,36 @@
   <p>T2 est un interrupteur électronique sur le trajet de la batterie. La <strong>grille</strong> commande le passage du courant entre le <strong>drain</strong> (côté batterie) et la <strong>source</strong> (côté carte).</p>
   <p>Pour ce MOSFET à canal P, le courant passe par le canal quand la grille est suffisamment <strong>plus basse que la source</strong>. Compare les scénarios <strong>USB + LiPo</strong> et <strong>LiPo seule</strong> ci-dessus.</p>
   <figure class="mosfet-pinout">
-    <svg viewBox="0 0 365 172" role="img" aria-labelledby="titre-bornes-t2">
-      <title id="titre-bornes-t2">T2 sur le schéma d’origine. Grille à gauche, drain vers la batterie en haut, source vers la carte en bas.</title>
-      <svg x="134" y="12" width="84" height="144" viewBox="442 411 56 96" overflow="hidden" aria-hidden="true">
-        <image href="schema.png" width="2400" height="1697" />
-      </svg>
+    <svg viewBox="0 0 390 190" role="img" aria-labelledby="titre-bornes-t2">
+      <title id="titre-bornes-t2">MOSFET à canal P T2. Grille à gauche, drain vers la batterie en haut, source vers la carte en bas. La diode interne est orientée du drain vers la source.</title>
+      <g class="t2-symbol" aria-hidden="true">
+        <path d="M 155 59 V 130 M 171 58 V 78 M 171 85 V 105 M 171 112 V 132" />
+        <path d="M 171 68 H 203 V 30 M 171 95 H 203 V 158 M 171 122 H 203" />
+        <polygon points="180,90 190,95 180,100" />
+        <path d="M 203 30 H 232 V 84 M 222 106 H 242 M 232 106 V 158 H 203" />
+        <polygon points="222,84 242,84 232,106" />
+      </g>
       <g class="t2-gate">
-        <path d="M 126 86 H 138 V 102 H 154" />
-        <circle cx="154" cy="102" r="3" />
-        <text x="12" y="82">Grille (G)</text>
-        <text class="t2-role" x="12" y="102">Commande</text>
+        <path d="M 115 95 H 155" />
+        <circle cx="155" cy="95" r="3" />
+        <text x="16" y="88">Grille (G)</text>
+        <text class="t2-role" x="16" y="108">Commande</text>
       </g>
       <g class="t2-drain">
-        <path d="M 249 31 H 200" />
-        <circle cx="200" cy="31" r="3" />
-        <text x="255" y="36">Drain (D)</text>
-        <text class="t2-role" x="255" y="56">Batterie · VBAT</text>
+        <path d="M 203 30 H 259" />
+        <circle cx="203" cy="30" r="3" />
+        <text x="267" y="35">Drain (D)</text>
+        <text class="t2-role" x="267" y="55">Batterie · VBAT</text>
+      </g>
+      <g class="t2-diode">
+        <path d="M 243 95 H 259" />
+        <text class="t2-role" x="267" y="99">Diode interne</text>
       </g>
       <g class="t2-source">
-        <path d="M 249 144 H 200" />
-        <circle cx="200" cy="144" r="3" />
-        <text x="255" y="137">Source (S)</text>
-        <text class="t2-role" x="255" y="157">Carte · VBUS</text>
+        <path d="M 203 158 H 259" />
+        <circle cx="203" cy="158" r="3" />
+        <text x="267" y="153">Source (S)</text>
+        <text class="t2-role" x="267" y="173">Carte · VBUS</text>
       </g>
     </svg>
   </figure>
