@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: dark;
   --bg: #0c1517;
   --panel: #132123;
@@ -144,3 +144,14 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 18px 0
 #charge-label, .battery-note { color: var(--muted); font-size: .9rem; }
 .charge-bar { height: 8px; border-radius: 5px; background: var(--signal); overflow: hidden; margin-bottom: 6px; }
 #active-share { height: 100%; background: var(--gold); }
+.mosfet-guide { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.mosfet-guide h3 { font-size: 1.25rem; letter-spacing: -.025em; margin-bottom: 6px; }
+.mosfet-guide p + p { margin-top: 6px; }
+.mosfet-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 8px; margin: 10px 0; }
+.mosfet-levels > div { background: var(--bg); padding: 7px 10px; border-radius: 6px; }
+.mosfet-levels dt { border: 0; padding: 0; margin: 0; color: var(--muted); letter-spacing: 0; }
+.mosfet-levels dd { color: var(--ink); font-size: 1.15rem; font-weight: 650; }
+.voltage-track { display: block; height: 4px; background: var(--line); margin-top: 4px; border-radius: 3px; overflow: hidden; }
+.voltage-track > span { display: block; height: 100%; background: var(--signal); }
+#mosfet-source-bar { background: var(--gold); }
+#mosfet-state { color: var(--mint); }

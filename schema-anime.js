@@ -101,7 +101,35 @@ const schematicFocus = {
   ]
 };
 
+const usbGateExamples = {
+  usb: {
+    gate: 4.7, source: 4.7, state: "Canal bloqué.",
+    why: "D5 fait monter la grille et D4 fait monter la source presque au même niveau. L’écart disparaît. L’USB alimente la carte par D4."
+  },
+  battery: {
+    gate: 0, source: 3.8, state: "Canal passant.",
+    why: "R12 garde la grille à 0 V. La diode interne fait d’abord monter la source. Elle devient plus haute que la grille, le canal conduit et la LiPo alimente la carte par T2."
+  }
+};
+
+function renderMosfetGuide(block, index) {
+  const guide = document.getElementById("mosfet-guide");
+  if (!guide) return;
+  guide.hidden = block !== 0;
+  if (guide.hidden) return;
+  const { gate, source, state, why } = index === 1 ? usbGateExamples.battery : usbGateExamples.usb;
+  const voltage = value => String(Math.round(value * 10) / 10).replace(".", ",").replace("-", "−") + " V";
+  document.getElementById("mosfet-gate").textContent = voltage(gate);
+  document.getElementById("mosfet-source").textContent = voltage(source);
+  document.getElementById("mosfet-gate-bar").style.width = gate * 20 + "%";
+  document.getElementById("mosfet-source-bar").style.width = source * 20 + "%";
+  document.getElementById("mosfet-vgs").textContent = voltage(gate - source);
+  document.getElementById("mosfet-state").textContent = state;
+  document.getElementById("mosfet-why").textContent = why;
+}
+
 function renderSchematic(block, index, lesson, element) {
+  renderMosfetGuide(block, index);
   const schematic = document.getElementById("schematic");
   const readings = document.getElementById("readings");
   const [x, y, width, height] = lesson.box;
