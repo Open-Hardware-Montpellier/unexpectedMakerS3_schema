@@ -40,15 +40,15 @@
     parts: [
       ["BOOT · GPIO0 / RESET · CHIP_PU", "Les boutons relient leur signal à la masse quand on appuie. Relâcher RESET en maintenant BOOT enfoncé permet d’entrer dans le mode de téléchargement."],
       ["ALS-PT19 · GPIO4", "Le phototransistor laisse passer davantage de courant lorsque la lumière augmente. R17 transforme cette variation en tension que l’ADC peut lire."],
-      ["R14 / R15 · GPIO34", "Le pont diviseur abaisse la tension VBUS avant la détection par l’ESP32-S3."],
+      ["R14 / R15 · GPIO34", "Le pont diviseur est relié au nœud USB après D5. R14 (2 kΩ) et R15 (3,3 kΩ) appliquent environ 62 % de cette tension à GPIO34. Avec 4,7 V après D5, cela donne environ 2,9 V, lu comme un niveau haut. Sur batterie seule, GPIO34 est bas même si VBUS alimente encore la carte."],
       ["R4 et C2", "La résistance rappelle RESET à 3,3 V. Le condensateur introduit un délai à la montée lors de la mise sous tension."]
     ],
-    nodes: ["BOOT","RESET","ESP32-S3","Lumière","ALS-PT19","Pont VBUS"],
+    nodes: ["BOOT","RESET","ESP32-S3","Lumière","ALS-PT19","Pont USB"],
     links: [[0,2,-1],[1,2],[3,4],[4,2],[5,2]],
     modes: [
       ["BOOT + RESET",[0,1],["GPIO0 bas","relâché","mode téléchargement","ambiante","GPIO4","GPIO34"],"Au relâchement de RESET, l’ESP32-S3 échantillonne GPIO0. BOOT est encore enfoncé."],
       ["Plus de lumière",[2,3],["relâché","relâché","lit GPIO4","plus forte","tension en hausse","GPIO34"],"Plus de lumière augmente le courant du phototransistor et la tension mesurée sur GPIO4."],
-      ["USB branché",[4],["relâché","relâché","5 V détecté","ambiante","GPIO4","tension divisée"],"Le pont R14/R15 applique une fraction de VBUS à GPIO34. L’ESP32-S3 peut détecter la présence de l’alimentation."]
+      ["USB branché",[4],["relâché","relâché","5 V détecté","ambiante","GPIO4","tension divisée"],"GPIO34 passe à l’état haut quand l’USB fournit le 5 V. Cette entrée détecte la présence d’alimentation, y compris avec un chargeur sans liaison de données."]
     ]
   },
   {
