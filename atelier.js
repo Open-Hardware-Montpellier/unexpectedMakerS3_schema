@@ -1,10 +1,12 @@
-const lessons = [
+﻿const lessons = [
   {
     label: "USB et charge", title: "D’où vient le 3,3 V ?", kind: "Alimentation", box: [114,295,961,512],
     description: "Le port USB-C transporte des données et fournit une alimentation. LDO1 régule la tension issue de l’USB ou de la batterie pour alimenter l’ESP32-S3.",
     parts: [
       ["USB-C · R9 et R11", "Les résistances de 5,1 kΩ sur CC1 et CC2 signalent que la carte reçoit de l’énergie. D+ et D− vont à l’USB natif de l’ESP32-S3."],
-      ["D4, D5 et T2", "Les diodes et le MOSFET aiguillent l’alimentation. Avec l’USB présent, le chemin batterie vers LDO1 est coupé et D4 laisse passer l’alimentation USB."],
+      ["T2 · MOSFET P CJ3139K", "La grille (G) commande le canal entre drain (D, côté VBAT) et source (S, côté VBUS). Le canal devient conducteur quand VGS = VG − VS est suffisamment négative. Une fois passant, le canal shunte sa propre diode et réduit la chute de tension.", "https://www.jscj-elec.com/pdf/a52e3fb5e98bfc6fdde0ee42a356095f.pdf"],
+      ["Batterie seule · le rôle de R12", "R12 ramène la grille à 0 V. Au démarrage, la diode interne conduit de VBAT vers VBUS et fait monter la source. Par exemple, avec 3,8 V côté batterie et une source momentanément à 3,4 V, VGS vaut −3,4 V. T2 devient passant et VBUS se rapproche de VBAT."],
+      ["USB branché · les deux diodes", "D5 alimente le nœud USB, relié à la grille. D4 alimente VBUS, relié à la source. Les deux tensions sont proches, donc VGS est voisine de 0 V et le canal se bloque. La diode interne est alors polarisée en inverse si VBUS dépasse VBAT. La recharge passe par le LP4055A."],
       ["U1 · LDO1", "Le régulateur fournit le rail principal de 3,3 V. Ses condensateurs amortissent les variations de tension locales."],
       ["LP4055A · R3 · JST-PH", "Le chargeur recharge une LiPo 1S séparément du rail 3,3 V. Le schéma indique environ 300 mA avec R3 à 3,3 kΩ. La LED orange signale la charge. La LED rouge indique la présence de la tension USB."]
     ],
@@ -53,8 +55,9 @@ const lessons = [
     label: "LDO2 et LED", title: "Que coupe la veille profonde ?", kind: "Alimentation", box: [1849,295,466,511],
     description: "LDO2 crée un second rail 3,3 V que l’ESP32-S3 peut couper. Il alimente le connecteur STEMMA2 et la LED RGB. LDO1 reste la source du rail principal.",
     parts: [
-      ["IC1B · porte ET", "L’activation de LDO2 dépend du signal de commande GPIO39 et du signal VDD_SPI. En veille profonde, la porte désactive automatiquement LDO2."],
-      ["U3 · LDO2", "Sa sortie 3V3_2 alimente les périphériques que l’on veut pouvoir éteindre avec ce rail."],
+      ["IC1B · porte ET NL17SV08", "VDD_SPI alimente la porte sur sa broche 5 et arrive aussi sur son entrée 1. GPIO39 (MTCK) arrive sur son entrée 2. Porte alimentée, la sortie (broche 4) passe à 1 si les deux entrées sont hautes. Cette sortie commande EN de U3.", "https://www.onsemi.com/pdf/datasheet/nl17sv08-d.pdf"],
+      ["Arrêt automatique en veille", "Quand VDD_SPI disparaît, IC1B perd aussi son alimentation et cesse de piloter EN. Le rappel interne de U3 ramène alors EN au niveau bas, même si GPIO39 était haut avant la veille."],
+      ["U3 · LDO2 NCP167", "Ce régulateur linéaire reçoit VBUS sur IN. Quand EN est haut et que la tension disponible est suffisante, OUT fournit 3,3 V à la LED RGB et à STEMMA2. Quand EN est bas, U3 cesse de fournir ce rail.", "https://www.onsemi.com/pdf/datasheet/ncp167-d.pdf"],
       ["WS2812B · GPIO40", "La LED RGB intègre un contrôleur. GPIO40 transmet les données de couleur en série."],
       ["D6 · GPIO13", "La LED bleue dispose d’une commande indépendante et d’une résistance série."]
     ],
@@ -228,11 +231,18 @@ function showLesson(index) {
   byId("topic").textContent = lesson.title;
   byId("description").textContent = lesson.description;
   byId("kind").textContent = lesson.kind;
-  byId("parts").replaceChildren(...lesson.parts.flatMap(([label, explanation]) => {
+  byId("parts").replaceChildren(...lesson.parts.flatMap(([label, explanation, datasheet]) => {
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
     term.textContent = label;
     detail.textContent = explanation;
+    if (datasheet) {
+      const link = document.createElement("a");
+      link.href = datasheet;
+      link.textContent = "Fiche technique (PDF)";
+      link.setAttribute("aria-label", "Fiche technique (PDF) · " + label);
+      detail.append(document.createElement("br"), link);
+    }
     return [term, detail];
   }));
   byId("controls").replaceChildren(...lesson.modes.map(([label], i) => button(label, () => showMode(i))));

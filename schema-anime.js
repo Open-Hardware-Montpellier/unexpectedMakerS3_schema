@@ -1,4 +1,4 @@
-const usbTracks = {
+﻿const usbTracks = {
   usb: "M96 97H139 M189 344H314V235H370H400V154H530",
   battery: "M370 119V234H400V154H530",
   gate: "M314 235V177H344",
@@ -8,7 +8,7 @@ const usbTracks = {
 };
 const ldoTracks = {
   supply: "M188 126H262",
-  spi: "M29 227H95",
+  spi: "M29 227H95 M59 227V184H137V213",
   gpio: "M29 256H95",
   enable: "M182 242H233V140H262",
   output: "M349 126H416 M326 293V363"
@@ -61,8 +61,8 @@ const schematicModes = {
       power: [ldoTracks.supply],
       stopped: [ldoTracks.spi, ldoTracks.enable, ldoTracks.output],
       marks: [[58,227,22],[132,241,47],[303,148,58]],
-      values: ["VDD_SPI bas", "GPIO39 indifférent", "EN bas", "3V3_2 coupé"],
-      text: "En veille profonde telle que prévue par la carte, VDD_SPI tombe à l’état bas. La porte ET force EN à zéro quel que soit GPIO39. LDO2 coupe donc 3V3_2 automatiquement. LDO1 reste alimenté tant que l’USB ou la batterie fournit l’énergie."
+      values: ["IC1B hors tension", "GPIO39 indifférent", "EN bas", "3V3_2 coupé"],
+      text: "En veille profonde, VDD_SPI disparaît. Il alimentait aussi IC1B par la broche 5. La porte cesse de piloter EN, et le rappel interne du NCP167 ramène EN à zéro. LDO2 cesse de fournir 3V3_2 automatiquement. LDO1 reste alimenté tant que l’USB ou la batterie fournit l’énergie."
     }
   ]
 };
