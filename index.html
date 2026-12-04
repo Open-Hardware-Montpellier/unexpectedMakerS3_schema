@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explorez le schéma de la FeatherS3[D] et suivez les signaux avec des animations interactives.">
+<title>Dans la FeatherS3[D] · Atelier électronique</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="schema-anime.js"></script><script defer src="atelier.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar"><a class="ohm-brand" href="https://ohm.libre.ovh/" aria-label="Accueil Open Hardware Montpellier"><img src="ohm-logo.png" alt="OHM"><span>Atelier électronique</span></a><a href="#sources">Schéma et sources</a></div></header>
+<main class="wrap">
+<section class="intro">
+<p class="maker"><a href="https://unexpectedmaker.com/">Unexpected Maker</a> / ESP32-S3</p>
+<h1>Dans la FeatherS3<span>[D]</span></h1>
+<p class="lead">D’où vient le 3,3 V ? Que s’éteint-il en veille ? Explorez le schéma, puis changez les conditions pour suivre l’alimentation et les signaux.</p>
+</section>
+<section class="lab" aria-label="Explorateur du circuit">
+<div class="lab-head"><h2>Explorer le circuit</h2><button id="pause" type="button" aria-pressed="false">Pause</button></div>
+<nav id="sections" aria-label="Blocs du schéma"></nav>
+<div class="grid">
+<div class="demo">
+<div class="demo-label"><span>Schéma original animé</span><span id="kind"></span></div>
+<div id="controls" role="group" aria-label="Scénarios"></div>
+<div class="schematic-scroll" tabindex="0" role="region" aria-label="Schéma à parcourir horizontalement sur petit écran"><svg id="schematic" role="img" aria-labelledby="schematic-title"></svg></div>
+<div id="readings" aria-label="État des signaux"></div>
+<p class="legend"><span>Alimentation</span><span>Signal ou commande</span><span>Voie coupée</span><span>Composant à observer</span></p>
+<p id="status" role="status"></p>
+<details class="simplified"><summary>Voir le schéma de principe</summary><svg id="flow" viewBox="0 0 640 284" role="img" aria-labelledby="flow-title"></svg></details>
+</div>
+<article class="explanation" aria-labelledby="topic">
+<h3 id="topic"></h3><p id="description"></p><dl id="parts"></dl>
+</article>
+</div>
+<noscript>Activez JavaScript pour sélectionner les blocs et lancer les animations.</noscript>
+</section>
+<section class="reference" id="sources">
+<div class="reference-head"><div><p class="maker">DOCUMENT DE RÉFÉRENCE</p><h2>Le schéma de la carte</h2></div><a href="schema.png" target="_blank" rel="noopener">Ouvrir en pleine résolution</a></div>
+<p>Sélectionnez une zone pour ouvrir sa démonstration. La version [D] se reconnaît ici à la jauge de batterie MAX17048 et aux deux chemins d’antenne.</p>
+<div id="map"><img src="schema.png" width="2400" height="1697" alt="Schéma FeatherS3[D], révision P4, en huit blocs"></div>
+<p class="notes">Deux points portant le même nom de signal sont reliés électriquement, même sans trait entre eux. La vitesse des animations et les valeurs des scénarios sont illustratives.</p>
+<ul class="links"><li><a href="https://esp32s3.com/feathers3d.html">FeatherS3[D] · fiche officielle</a></li><li><a href="https://unexpectedmaker.com/images/pinout_cards/feathers3d_pinout.jpg">Brochage officiel</a></li></ul>
+</section>
+</main>
+<footer class="wrap">Atelier électronique · FeatherS3[D]</footer>
+</body>
+</html>
+
+
+
+
+
