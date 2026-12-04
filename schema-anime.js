@@ -104,7 +104,7 @@ const schematicFocus = {
 const usbGateExamples = {
   usb: {
     gate: 4.7, source: 4.7, state: "Canal bloqué.",
-    why: "D5 fait monter la grille et D4 fait monter la source presque au même niveau. L’écart disparaît. L’USB alimente la carte par D4."
+    why: "D5 fait monter la grille et D4 fait monter la source presque au même niveau. Avec G et S à 4,7 V, le canal est bloqué. La diode interne va de la LiPo (drain à 3,8 V) vers la carte (source à 4,7 V). Elle est bloquée aussi, car le côté carte est plus haut. La LiPo peut être rechargée par le chargeur dédié."
   },
   battery: {
     gate: 0, source: 3.8, state: "Canal passant.",
@@ -118,14 +118,23 @@ function renderMosfetGuide(block, index) {
   guide.hidden = block !== 0;
   if (guide.hidden) return;
   const { gate, source, state, why } = index === 1 ? usbGateExamples.battery : usbGateExamples.usb;
+  const drain = index === 2 ? null : 3.8;
   const voltage = value => String(Math.round(value * 10) / 10).replace(".", ",").replace("-", "−") + " V";
   document.getElementById("mosfet-gate").textContent = voltage(gate);
   document.getElementById("mosfet-source").textContent = voltage(source);
   document.getElementById("mosfet-gate-bar").style.width = gate * 20 + "%";
   document.getElementById("mosfet-source-bar").style.width = source * 20 + "%";
+  const drainValue = document.getElementById("mosfet-drain");
+  if (drainValue) {
+    drainValue.textContent = drain === null ? "LiPo absente" : voltage(drain);
+    document.getElementById("mosfet-drain-track").style.visibility = drain === null ? "hidden" : "visible";
+    document.getElementById("mosfet-drain-bar").style.width = (drain ?? 0) * 20 + "%";
+  }
   document.getElementById("mosfet-vgs").textContent = voltage(gate - source);
   document.getElementById("mosfet-state").textContent = state;
-  document.getElementById("mosfet-why").textContent = why;
+  document.getElementById("mosfet-why").textContent = index === 2
+    ? "D5 et D4 font monter la grille et la source presque au même niveau. T2 se bloque et l’USB alimente seul la carte par D4."
+    : why;
 }
 
 function renderSchematic(block, index, lesson, element) {
